@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:seca_flutter_project/day2/day2_dart_lab.dart';
 
 class WidgetFundamental extends StatelessWidget {
   const new({super.key});
@@ -115,7 +116,16 @@ class WidgetFundamental extends StatelessWidget {
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () {},
+        onPressed: () {
+          Navigator.of(context).push(
+            // MaterialPageRoute(
+            CupertinoPageRoute(
+              builder: (ctx) {
+                return Day2DartLab();
+              },
+            ),
+          );
+        },
         backgroundColor: Colors.deepPurple,
         tooltip: "Open Dart Lab",
         child: Icon(
