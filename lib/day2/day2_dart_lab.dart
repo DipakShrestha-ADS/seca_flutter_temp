@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:seca_flutter_project/widgets/custom_list_tile.dart';
 
 class Day2DartLab extends StatelessWidget {
   new({super.key});
@@ -75,15 +76,21 @@ class Day2DartLab extends StatelessWidget {
                 ),
               ],
             ),
-            customListTile(
-              context,
+            CustomListTileWidget(
+              titleStyle: titleStyle,
+              colonStyle: colonStyle,
+              valueStyle: valueStyle,
+              context: context,
               leadingText: "1.",
               title: "Dart",
               subtitle: "Dart is programming language",
               trailing: Icons.connected_tv,
             ),
-            customListTile(
-              context,
+            CustomListTileWidget(
+              titleStyle: titleStyle,
+              colonStyle: colonStyle,
+              valueStyle: valueStyle,
+              context: context,
               leadingText: "2.",
               title: "Flutter SDK",
               subtitle: "Software Development Kit",
@@ -94,52 +101,6 @@ class Day2DartLab extends StatelessWidget {
       ),
     );
   }
-
-  Card customListTile(
-    BuildContext context, {
-    String? leadingText,
-    String? title,
-    String? subtitle,
-    IconData? trailing,
-    String? toastMsg,
-  }) {
-    return Card(
-      color: Colors.white,
-      elevation: 10,
-      child: ListTile(
-        leading: Text(
-          leadingText ?? "N/A",
-          style: titleStyle,
-        ),
-        title: Text(
-          title ?? "Title appears here",
-          style: colonStyle,
-        ),
-        subtitle: Text(
-          subtitle ?? "Subtitle appears here",
-          style: valueStyle,
-        ),
-        trailing: Icon(trailing ?? Icons.code),
-        onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              backgroundColor: Colors.amber,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(40),
-                  topRight: Radius.circular(40),
-                ),
-              ),
-              content: Text(
-                toastMsg ?? "No message to show",
-                style: valueStyle.copyWith(
-                  color: Colors.white,
-                ),
-              ),
-            ),
-          );
-        },
-      ),
-    );
-  }
 }
+
+
